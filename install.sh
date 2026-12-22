@@ -22,7 +22,7 @@ remove_block() {
 reload_hammerspoon() {
   local hs; hs="$(command -v hs || true)"
   if pgrep -x Hammerspoon >/dev/null; then
-    [ -n "$hs" ] && "$hs" -t 5 -c 'hs.timer.doAfter(0.2, hs.reload)' >/dev/null 2>&1 && return 0
+    [ -n "$hs" ] && "$hs" -t 5 -c 'hs.timer.doAfter(0.2, hs.reload)' </dev/null >/dev/null 2>&1 && return 0
     killall Hammerspoon; sleep 1
   fi
   open -a Hammerspoon
