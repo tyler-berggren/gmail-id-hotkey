@@ -1,5 +1,5 @@
 #!/bin/bash
-# safari-gmail-id-hotkey installer. macOS only.
+# gmail-id-hotkey installer. macOS only.
 #   ./install.sh               install or update (safe to re-run)
 #   ./install.sh --uninstall   remove the hotkey
 set -euo pipefail
@@ -7,9 +7,9 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HS_DIR="$HOME/.hammerspoon"
 HS_INIT="$HS_DIR/init.lua"
-HS_LINK="$HS_DIR/safari-gmail-id-hotkey.lua"
-BEGIN="-- BEGIN:safari-gmail-id-hotkey (managed by install.sh)"
-END="-- END:safari-gmail-id-hotkey"
+HS_LINK="$HS_DIR/gmail-id-hotkey.lua"
+BEGIN="-- BEGIN:gmail-id-hotkey (managed by install.sh)"
+END="-- END:gmail-id-hotkey"
 
 remove_block() {
   [ -f "$HS_INIT" ] || return 0
@@ -48,14 +48,15 @@ mkdir -p "$HS_DIR"
 if [ -e "$HS_LINK" ] && [ ! -L "$HS_LINK" ]; then
   echo "$HS_LINK exists and isn't a link. Move it aside and re-run." >&2; exit 1
 fi
-ln -sfn "$HERE/safari-gmail-id-hotkey.lua" "$HS_LINK"
+ln -sfn "$HERE/gmail-id-hotkey.lua" "$HS_LINK"
 remove_block
-printf '%s\nsafariGmailIdHotkey = require("safari-gmail-id-hotkey")\n%s\n' "$BEGIN" "$END" >> "$HS_INIT"
+printf '%s\ngmailIdHotkey = require("gmail-id-hotkey")\n%s\n' "$BEGIN" "$END" >> "$HS_INIT"
 reload_hammerspoon
 
 cat <<'MSG'
 Installed: Ctrl+Option+Cmd+E.
-In Safari, once:
-  1. Settings > Advanced: check "Show features for web developers".
-  2. Settings > Developer: check "Allow JavaScript from Apple Events".
+Allow JavaScript from Apple Events in each browser you use, once:
+  Safari: Settings > Advanced > "Show features for web developers",
+          then Settings > Developer > "Allow JavaScript from Apple Events".
+  Chrome: View > Developer > "Allow JavaScript from Apple Events".
 MSG
